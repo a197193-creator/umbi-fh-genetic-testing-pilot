@@ -1,20 +1,11 @@
 # UMBI FH Genetic Testing Pilot
 
-An informational frontend prototype for a proposed pilot at the UKM Medical Molecular Biology Institute. The proposal is subject to UMBI management approval.
+An informational prototype for the proposed Familial Hypercholesterolaemia genetic testing pilot at the UKM Medical Molecular Biology Institute. The proposal is subject to UMBI management approval.
 
-## Preview
+## Edit and preview
 
-Open `index.html` in a browser or serve this directory with a static HTTP server. The site has no runtime or build dependencies.
+Run `npm ci` and `npm run dev` from `design/`. The page components and animations are in `design/src/`. Edit the proposed pilot information and contact details in `design/src/content/site.ts`. Set the email address when UMBI confirms it.
 
-## Update the content
+## Build and publish
 
-- Edit `index.html` for the pilot terms, testing journey, FAQ, contact details and eligibility copy.
-- Replace the UMBI and UKM logo placeholders with approved artwork when supplied.
-- Confirm the eligibility wording against the UMBI draft flyer when it becomes available.
-- Set `contactEmail` in `site-config.js` to the approved pilot enquiry address. While it is empty, the enquiry button opens the contact panel with the published general-enquiries number.
-- The number in the brief was `+603-91710415`. This prototype uses the number listed for current general enquiries on [UMBI’s official contact page](https://www.ukm.my/umbi/contact-us/).
-- The proposed service page uses `noindex, follow` while it is a management-review prototype. Review this setting if the approved service moves to the official UMBI site.
-
-## Deployment
-
-Import this source repository into Vercel as an **Other** project, with the repository root as the output directory and no build command. For GitHub or Vercel, put `index.html`, the two scripts, the stylesheet and the `assets` folder at the repository root.
+Run `npm run build` from `design/` to update the repository's `index.html` and `design-assets/`. Commit those outputs with the source changes. GitHub Pages and Vercel both serve the prebuilt files from the repository root, so neither host needs a build command. The prototype uses `noindex, follow` during management review.
