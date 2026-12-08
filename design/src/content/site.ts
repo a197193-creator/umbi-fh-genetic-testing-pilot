@@ -19,8 +19,8 @@ export const site = {
   approvalStatus: 'Proposed UMBI FH Genetic Testing Pilot – Subject to Management Approval.',
 
   contact: {
-    /** Enquiry address printed on the draft pilot flyer. */
-    email: 'muhiddin@hctm.ukm.edu.my' as string | null,
+    /** Main enquiry address for the FH pilot. */
+    email: 'umbipdl@gmail.com' as string | null,
     emailPlaceholder: '[CONTACT EMAIL TO BE CONFIRMED]',
     emailSubject: 'Enquiry: Proposed UMBI FH Genetic Testing Pilot',
     emailPendingNote:
