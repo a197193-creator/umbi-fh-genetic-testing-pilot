@@ -4,7 +4,7 @@ An informational prototype for the proposed Familial Hypercholesterolaemia genet
 
 ## Edit and preview
 
-Run `npm ci` and `npm run dev` from `design/`. The page components and animations are in `design/src/`. Edit the proposed pilot information and contact details in `design/src/content/site.ts`. Set the email address when UMBI confirms it.
+Run `npm ci` and `npm run dev` from `design/`. The page components and animations are in `design/src/`. Edit the proposed pilot information and contact details in `design/src/content/site.ts`. The enquiry link uses the address listed on the draft flyer.
 
 ## Build and publish
 

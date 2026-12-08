@@ -23,7 +23,9 @@ export function Footer() {
           <div className="space-y-2 text-paper/80">
             <a href={c.phoneHref} className="block hover:text-marigold">{c.phoneDisplay}</a>
             <a href={c.websiteUrl} target="_blank" rel="noopener noreferrer" className="block hover:text-marigold">ukm.my/umbi<span className="sr-only"> (opens in a new tab)</span></a>
-            <p>{c.email ?? c.emailPlaceholder}</p>
+            {c.email ? (
+              <a href={`mailto:${c.email}`} className="block break-all hover:text-marigold">{c.email}</a>
+            ) : <p>{c.emailPlaceholder}</p>}
           </div>
         </div>
         <p className="mt-12 border-t border-paper/15 pt-6 text-sm text-paper/65">{site.footer.note} {site.status.disclaimer}</p>

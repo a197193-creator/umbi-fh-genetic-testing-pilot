@@ -29,6 +29,12 @@ function Helix() {
 
 export function Hero() {
   const h = site.hero;
+  const { turnaround, pilotEnd } = site.keyFacts;
+  const overview = [
+    { label: site.fee.heading, value: site.fee.currency + ' ' + site.fee.amount },
+    turnaround,
+    pilotEnd,
+  ];
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden bg-ink text-paper">
       <span id="home" className="absolute top-0" aria-hidden />
@@ -52,10 +58,10 @@ export function Hero() {
           </a>
         </div>
         <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-4 border-t border-paper/20 pt-6">
-          {[['Proposed fee', `${site.fee.currency} ${site.fee.amount}`], ['Turnaround', '~3 weeks'], ['Proposed launch', 'Jan 2027']].map(([k, v]) => (
-            <div key={k}>
-              <dt className="text-xs uppercase tracking-[0.12em] text-paper/65">{k}</dt>
-              <dd className="mt-1 font-display text-xl text-paper sm:text-2xl">{v}</dd>
+          {overview.map(({ label, value }) => (
+            <div key={label}>
+              <dt className="text-xs uppercase tracking-[0.12em] text-paper/65">{label}</dt>
+              <dd className="mt-1 font-display text-xl text-paper sm:text-2xl">{value}</dd>
             </div>
           ))}
         </dl>

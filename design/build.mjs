@@ -11,7 +11,7 @@ const assetsDir = 'design-assets';
 
 await build();
 
-const shell = await readFile(join(output, 'index.html'), 'utf8');
+const shell = (await readFile(join(output, 'index.html'), 'utf8')).replaceAll('\r\n', '\n');
 const page = shell.replace('<div id="root"></div>', () =>
   '<div id="root">' + renderToString(createElement(App)) + '</div>'
 );

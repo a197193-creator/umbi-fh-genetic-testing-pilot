@@ -3,10 +3,9 @@
  * The UMBI team can update wording, values and contact details here without touching components.
  */
 
-export type AudienceGroup = { id: string; label: string; title: string; body: string; note?: string };
+export type AudienceGroup = { id: string; title: string; body?: string; criteria?: string[]; note?: string };
 export type Step = { number: number; title: string; body: string };
 export type Faq = { id: string; question: string; answer: string[] };
-export type KeyFact = { label: string; value: string; caveat: string };
 
 export const site = {
   meta: {
@@ -20,8 +19,8 @@ export const site = {
   approvalStatus: 'Proposed UMBI FH Genetic Testing Pilot – Subject to Management Approval.',
 
   contact: {
-    /** Set to the confirmed address, e.g. "fh-pilot@example.my". Leave null until confirmed. */
-    email: null as string | null,
+    /** Enquiry address printed on the draft pilot flyer. */
+    email: 'muhiddin@hctm.ukm.edu.my' as string | null,
     emailPlaceholder: '[CONTACT EMAIL TO BE CONFIRMED]',
     emailSubject: 'Enquiry: Proposed UMBI FH Genetic Testing Pilot',
     emailPendingNote:
@@ -37,6 +36,12 @@ export const site = {
       '56000 Cheras,',
       'Kuala Lumpur, Malaysia.',
     ],
+  },
+
+  references: {
+    malaysia: { label: 'Chua et al., Journal of Atherosclerosis and Thrombosis', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8560842/' },
+    paediatric: { label: 'KKH Children’s Lipid Centre', href: 'https://www.kkh.com.sg/news/patient-care/familial-hypercholesterolaemia-the-gp-key-role' },
+    genetics: { label: 'JACC scientific expert panel', href: 'https://doi.org/10.1016/j.jacc.2018.05.044' },
   },
 
   nav: [
@@ -64,7 +69,8 @@ export const site = {
       },
       {
         title: 'How it is inherited',
-        body: 'FH is passed down through families. A parent with an FH-related genetic variant can pass it to their children, which is why it often appears in several relatives across generations.',
+        body: 'In the most common form of FH, a parent who carries one FH-causing variant has a 50% chance of passing that variant to each child.',
+        reference: { label: 'SingHealth’s overview of FH', href: 'https://www.singhealth.com.sg/news/defining-med/familial-hypercholesterolaemia-gp-role' },
       },
       {
         title: 'The link with LDL cholesterol',
@@ -79,37 +85,45 @@ export const site = {
         body: 'Recognising FH early gives individuals, families and their doctors more time to plan appropriate monitoring and management, and to consider whether relatives should be checked.',
       },
     ],
+    prevalence: 'A Malaysian community study found that about 1 in 100 participants met the clinical criteria for probable or definite FH. The study estimated that fewer than 1% of potential cases in Malaysia had been detected.',
     alongside:
       'Genetic testing is not a stand-alone answer. It is considered alongside cholesterol measurements, your personal medical history and your family history, together with a healthcare professional.',
   },
 
   audiences: {
     heading: 'Who should consider the test?',
-    lead: 'The proposed pilot is designed around three groups of people. If any of these sound familiar, it may be worth a conversation with a healthcare professional.',
+    lead: 'The draft flyer lists the following reasons to discuss FH testing with your doctor. LDL-C means LDL cholesterol.',
     groups: [
       {
         id: 'adults',
-        label: 'Adults',
         title: 'Adults',
-        body: 'Adults with persistently elevated LDL cholesterol, suspected inherited high cholesterol, or a personal or family history of premature cardiovascular disease may benefit from discussing genetic testing with a healthcare professional.',
+        criteria: [
+          'Untreated LDL-C above 4.9 mmol/L.',
+          'Probable or definite FH based on a Dutch Lipid Clinic Network (DLCN) score of 6 or higher or the Simon Broome criteria.',
+          'A heart attack, stent or bypass before age 55 in men or before age 60 in women.',
+          'Tendon xanthomas (cholesterol deposits) or a pale ring around the cornea before age 45.',
+          'A relative with genetically confirmed FH.',
+        ],
       },
       {
         id: 'children',
-        label: 'Children & young people',
-        title: 'Children and young people',
-        body: 'FH can be inherited from birth. Early identification may help families and healthcare professionals consider appropriate monitoring and management.',
-        note: 'Age recommendations for children and young people will be confirmed by UMBI.',
+        title: 'Children and teens (ages 2–18)',
+        criteria: [
+          'Untreated LDL-C of 3.5 mmol/L or higher on repeat testing.',
+          'A parent or sibling with FH or a known FH-causing variant.',
+          'Early heart disease in the family before age 55 in men or before age 65 in women.',
+        ],
+        note: 'The flyer recommends urgent specialist referral for skin or tendon xanthomas, or very high LDL-C in early childhood.',
       },
       {
         id: 'families',
-        label: 'Families',
         title: 'Families',
-        body: 'When a person is identified with a disease-causing genetic variant associated with FH, other family members may benefit from genetic counselling and appropriate testing.',
+        body: 'When a relative has a confirmed FH-causing variant, family members can discuss genetic counselling and testing for that same variant.',
       },
     ] as AudienceGroup[],
     criteriaNote: {
-      title: 'Eligibility to be confirmed by UMBI',
-      body: 'Specific eligibility criteria and age recommendations for the proposed pilot have not yet been finalised. UMBI will confirm them before the pilot begins. Until then, please treat the groups above as general guidance only.',
+      title: 'Discuss testing with your doctor',
+      body: 'A clinician considers cholesterol results, age, and personal and family history together. UMBI will confirm the proposed pilot’s eligibility criteria before it opens.',
     },
   },
 
@@ -132,11 +146,10 @@ export const site = {
     ],
     approachHeading: 'The proposed UMBI approach',
     approach: [
-      'WES examines many protein-coding regions across the genome.',
-      'UMBI’s bioinformatics analysis focuses on genes associated with Familial Hypercholesterolaemia and related lipid disorders.',
-      'Bioinformatics analysis helps identify potentially relevant genetic variants.',
-      'Findings are interpreted and included in a genetic report.',
-      'Results are discussed with the individual through the proposed counselling and reporting process.',
+      'UMBI uses a targeted virtual panel, which means it reviews a selected group of genes in the exome data.',
+      'The three main FH genes are LDLR, APOB and PCSK9. The panel also includes LDLRAP1, APOE, ABCG5, ABCG8 and LIPA for FH and related lipid disorders.',
+      'The draft pilot specifies sequencing in a laboratory accredited by the College of American Pathologists (CAP).',
+      'The findings are interpreted with a clinician and explained during results counselling.',
     ],
     pipeline: [
       { label: 'DNA Sample', caption: 'From a blood sample' },
@@ -145,19 +158,20 @@ export const site = {
       { label: 'FH-Related Findings', caption: 'Variants interpreted' },
       { label: 'Genetic Report', caption: 'Discussed with you' },
     ],
+    yield: 'A JACC expert panel reported that a disease-causing variant in one of the three main FH genes is found in about 60–80% of people who meet clinical criteria for definite FH.',
     limitation:
-      'No genetic test can find every possible cause of FH. WES does not examine the entire genome, and a test that does not find a relevant variant does not necessarily rule out FH. Clinical assessment remains important.',
+      'A negative or uncertain genetic result does not rule out FH. Your clinician interprets the result alongside your cholesterol levels and personal and family history.',
   },
 
   journey: {
     heading: 'What can I expect?',
     lead: 'The proposed pilot journey, from your first question to talking through your results.',
     steps: [
-      { number: 1, title: 'Initial Enquiry', body: 'Individuals contact the UMBI team to express interest in the FH genetic testing pilot and receive information about the service.' },
-      { number: 2, title: 'Genetic Counselling and Consent', body: 'Discuss personal and family medical history, the purpose and limitations of genetic testing, possible outcomes, and informed consent.' },
-      { number: 3, title: 'Blood Tests and Sample Collection', body: 'Complete the required blood tests and provide a blood sample for genetic analysis.' },
-      { number: 4, title: 'Laboratory and Bioinformatics Analysis', body: 'The laboratory performs Whole Exome Sequencing. UMBI’s bioinformatics team analyses genes associated with FH and related lipid disorders.' },
-      { number: 5, title: 'Results and Discussion', body: 'A genetic report is prepared, and the findings are discussed with the individual through a follow-up consultation with the UMBI team.' },
+      { number: 1, title: 'Request the test', body: 'You or your doctor can contact the UMBI Precision Diagnostics Laboratory to ask about the proposed pilot.' },
+      { number: 2, title: 'Genetic counselling and consent', body: 'Review your family history with a genetic counsellor, discuss the test and give informed consent if you decide to proceed.' },
+      { number: 3, title: 'Lipid profile and Lp(a) blood tests', body: 'A lipid profile measures cholesterol and other blood fats. A separate measurement checks lipoprotein(a), also called Lp(a).' },
+      { number: 4, title: 'Blood sample for DNA testing', body: 'A blood sample is collected in an EDTA tube for DNA testing. The laboratory sequences the exome and UMBI analyses the selected genes.' },
+      { number: 5, title: 'Results and counselling', body: 'Your genetic counsellor explains the findings, what they mean for you and your family, and whether relatives may benefit from testing.' },
     ] as Step[],
   },
 
@@ -165,30 +179,26 @@ export const site = {
     heading: 'Proposed pilot fee',
     currency: 'RM',
     amount: '1,990',
-    label: 'Proposed pilot fee',
     inclusionsHeading: 'The proposed fee includes',
     inclusions: [
-      'Genetic counselling.',
-      'Relevant blood tests.',
-      'Blood sample collection.',
-      'Whole Exome Sequencing (WES).',
-      'Bioinformatics analysis focused on FH-associated and related lipid disorder genes.',
-      'Genetic report preparation.',
-      'Discussion of genetic test results.',
+      'Genetic counselling before testing.',
+      'Lipid profile and lipoprotein(a) blood tests.',
+      'Blood sample collection for DNA testing.',
+      'Whole exome sequencing and targeted gene analysis.',
+      'Genetic report and results counselling.',
     ],
     approvalNote:
       'The proposed fee, service scope, turnaround time and pilot period are subject to final approval by UMBI management.',
   },
 
-  keyFacts: [
-    { label: 'Expected turnaround', value: 'About 3 weeks', caveat: 'Proposed expected turnaround, subject to the final laboratory workflow.' },
-    { label: 'Proposed launch', value: 'January 2027', caveat: 'Subject to approval and operational preparations.' },
-    { label: 'Proposed pilot end date', value: '31 March 2027', caveat: 'Pilot period subject to final UMBI management approval.' },
-  ] as KeyFact[],
+  keyFacts: {
+    turnaround: { label: 'Expected turnaround', value: '3 weeks', caveat: 'The estimated turnaround is subject to the final laboratory workflow.' },
+    pilotEnd: { label: 'Proposed end date', value: '31 March 2027', caveat: 'The proposed pilot fee is valid through this date, subject to UMBI management approval.' },
+  },
 
   enquire: {
     heading: 'How can I enquire?',
-    lead: 'Interested in the proposed pilot, or have a question first? You are welcome to get in touch with the UMBI team. Please do not send personal medical details by email.',
+    lead: 'You or your doctor can email the UMBI Precision Diagnostics Laboratory with questions about the proposed pilot. Please do not send personal medical details by email.',
     buttonLabel: 'Send an Enquiry',
   },
 
@@ -198,10 +208,10 @@ export const site = {
       { id: 'what-is-fh', question: 'What is Familial Hypercholesterolaemia?', answer: ['Familial Hypercholesterolaemia (FH) is an inherited condition that makes it harder for the body to remove LDL cholesterol from the blood. As a result, LDL levels can remain high from birth onwards. It runs in families and can be passed from parents to children.'] },
       { id: 'heart-disease', question: 'Does having FH mean I will definitely develop heart disease?', answer: ['No. FH can increase the risk of heart disease because LDL cholesterol stays high over a long time, but it does not mean heart disease is certain. Identifying FH allows you and your healthcare professional to consider appropriate monitoring and management.'] },
       { id: 'what-is-wes', question: 'What is Whole Exome Sequencing?', answer: ['Whole Exome Sequencing (WES) is a genetic testing technology that reads the protein-coding regions of your DNA, called exons. It allows many genes to be examined at once. It does not read every part of your genome. In the proposed pilot, UMBI’s analysis focuses on genes associated with FH and related lipid disorders.'] },
-      { id: 'blood-sample', question: 'Do I need to provide a blood sample?', answer: ['Yes. In the proposed pilot, you would complete the required blood tests and provide a blood sample, from which DNA is obtained for genetic analysis. Blood tests and sample collection are included in the proposed fee.'] },
-      { id: 'how-long', question: 'How long will it take to receive my results?', answer: ['The proposed expected turnaround is approximately 3 weeks. This is subject to the final laboratory workflow and to UMBI management approval. Results would be discussed with you through a follow-up consultation with the UMBI team.'] },
-      { id: 'family', question: 'Can my family members benefit from testing?', answer: ['Possibly. If a person is found to have a disease-causing genetic variant associated with FH, their relatives may benefit from genetic counselling and appropriate testing. This would be discussed with you during counselling.'] },
-      { id: 'negative', question: 'Does a negative genetic result rule out FH?', answer: ['Not necessarily. A negative result means no relevant variant was identified in the genes analysed. It does not necessarily exclude FH, because not every genetic cause can be detected by current testing. Clinical assessment, including your cholesterol measurements and personal and family history, remains important.'] },
+      { id: 'blood-sample', question: 'Do I need to provide a blood sample?', answer: ['Yes. The proposed pilot includes a lipid profile, a lipoprotein(a) test and a blood sample for DNA testing. These are covered by the proposed fee.'] },
+      { id: 'how-long', question: 'How long will it take to receive my results?', answer: ['The proposed turnaround is 3 weeks, subject to the final laboratory workflow and UMBI management approval. Your genetic counsellor would explain your results.'] },
+      { id: 'family', question: 'Can my family members benefit from testing?', answer: ['Yes. If an FH-causing variant is found, relatives can discuss counselling and testing for that same variant.'] },
+      { id: 'negative', question: 'Does a negative genetic result rule out FH?', answer: ['A negative or uncertain genetic result cannot rule out FH. Your clinician will consider your cholesterol results and personal and family history when interpreting the test.'] },
       { id: 'confidential', question: 'Will my genetic information remain confidential?', answer: ['Genetic information is personal and requires appropriate protection. UMBI will clarify the consent and data-handling arrangements for the proposed pilot before any testing takes place, so you can make an informed decision.'] },
       { id: 'suitable', question: 'Is the test suitable for everyone?', answer: ['Not necessarily. Whether genetic testing is appropriate depends on your cholesterol results, personal medical history and family history. Specific eligibility criteria for the proposed pilot will be confirmed by UMBI. Please speak to a healthcare professional about whether testing is right for you.'] },
     ] as Faq[],
@@ -211,7 +221,7 @@ export const site = {
     heading: 'About this proposal',
     body: [
       'This website describes a proposed pilot. The UMBI FH Genetic Testing Pilot is not yet operational and has not been officially approved. It is not currently available.',
-      'The proposed fee, service scope, turnaround time, launch timing and pilot period are subject to final approval by UMBI management and may change.',
+      'The proposed fee, service scope, turnaround time and pilot period are subject to final approval by UMBI management and may change.',
     ],
     disclaimerHeading: 'Medical disclaimer',
     disclaimer:

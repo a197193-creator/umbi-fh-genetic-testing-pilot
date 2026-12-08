@@ -5,6 +5,14 @@ import { ApprovalBadge, EnquiryButton, Reveal, SectionHeader } from './primitive
 
 const wrap = 'mx-auto max-w-6xl px-5 sm:px-8';
 
+function ReferenceLink({ reference }: { reference: { href: string; label: string } }) {
+  return (
+    <a href={reference.href} className="mt-2 inline-block text-sm text-primary underline decoration-primary/40 underline-offset-4">
+      {reference.label}
+    </a>
+  );
+}
+
 export function FhIntro() {
   const f = site.fhIntro;
   return (
@@ -18,10 +26,15 @@ export function FhIntro() {
                 <p className="font-display text-coral">0{i + 1}</p>
                 <h3 className="mt-1 text-2xl font-semibold text-ink">{p.title}</h3>
                 <p className="mt-3 text-muted-foreground">{p.body}</p>
+                {p.reference && <ReferenceLink reference={p.reference} />}
               </Reveal>
             </li>
           ))}
         </ol>
+        <Reveal className="mt-10 max-w-3xl text-muted-foreground">
+          <p>{f.prevalence}</p>
+          <ReferenceLink reference={site.references.malaysia} />
+        </Reveal>
         <Reveal className="mt-14 rounded-2xl bg-primary p-7 text-paper sm:p-10">
           <p className="font-display text-xl leading-snug sm:text-2xl">{f.alongside}</p>
         </Reveal>
@@ -49,7 +62,12 @@ export function WhoSection() {
                   </span>
                   <div>
                     <h3 className="text-2xl font-semibold text-ink sm:text-3xl">{g.title}</h3>
-                    <p className="mt-3 max-w-3xl text-lg">{g.body}</p>
+                    {g.body && <p className="mt-3 max-w-3xl text-lg">{g.body}</p>}
+                    {g.criteria && (
+                      <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-lg">
+                        {g.criteria.map((criterion) => <li key={criterion}>{criterion}</li>)}
+                      </ul>
+                    )}
                     {g.note && (
                       <p className="mt-4 inline-flex items-start gap-2 rounded-lg border border-dashed border-coral/60 bg-coral/10 px-4 py-2.5 text-[0.95rem] font-medium text-ink">
                         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-coral" aria-hidden />{g.note}
@@ -65,6 +83,11 @@ export function WhoSection() {
           <aside data-testid="note-eligibility" className="rounded-2xl border-2 border-dashed border-coral/70 bg-background p-6 sm:p-8">
             <h3 className="flex items-center gap-2 text-xl font-semibold text-ink"><AlertCircle className="h-5 w-5 text-coral" aria-hidden />{a.criteriaNote.title}</h3>
             <p className="mt-2 text-muted-foreground">{a.criteriaNote.body}</p>
+            <div className="mt-4 flex flex-wrap items-baseline gap-x-4">
+              <span className="text-sm">Clinical background</span>
+              <ReferenceLink reference={site.references.paediatric} />
+              <ReferenceLink reference={site.references.genetics} />
+            </div>
           </aside>
         </Reveal>
       </div>
@@ -117,8 +140,10 @@ export function TestSection() {
             </ul>
           </Reveal>
           <Reveal delay={120} className="self-start rounded-2xl border-l-4 border-coral bg-coral/10 p-7">
-            <h3 className="text-xl font-semibold text-ink">An honest limitation</h3>
+            <h3 className="text-xl font-semibold text-ink">What a result can tell you</h3>
+            <p className="mt-3 text-lg">{t.yield}</p>
             <p className="mt-3 text-lg">{t.limitation}</p>
+            <ReferenceLink reference={site.references.genetics} />
           </Reveal>
         </div>
       </div>
@@ -166,7 +191,7 @@ export function ExpectSection() {
             <p className="mt-7 border-t border-border pt-5 text-[0.95rem] text-muted-foreground">{f.approvalNote}</p>
           </Reveal>
           <div className="grid gap-4">
-            {site.keyFacts.map((k, i) => (
+            {Object.values(site.keyFacts).map((k, i) => (
               <Reveal key={k.label} delay={i * 90} className="rounded-2xl border border-paper/20 p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-marigold">{k.label}</p>
                 <p className="mt-2 font-display text-3xl">{k.value}</p>
