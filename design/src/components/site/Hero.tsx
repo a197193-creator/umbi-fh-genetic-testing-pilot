@@ -1,5 +1,6 @@
 import { ArrowDown } from 'lucide-react';
-import { site } from '@/content/site';
+import { useSite } from '@/content/Language';
+import { proposedFee } from '@/content/site';
 import { ApprovalBadge } from './primitives';
 
 function Helix() {
@@ -28,10 +29,11 @@ function Helix() {
 }
 
 export function Hero() {
+  const site = useSite();
   const h = site.hero;
   const { turnaround, pilotEnd } = site.keyFacts;
   const overview = [
-    { label: site.fee.heading, value: site.fee.currency + ' ' + site.fee.amount },
+    { label: site.fee.heading, value: proposedFee.currency + ' ' + proposedFee.amount },
     turnaround,
     pilotEnd,
   ];
@@ -46,7 +48,7 @@ export function Hero() {
         <ApprovalBadge tone="dark" className="max-w-xl animate-in fade-in slide-in-from-bottom-2 duration-700" />
         <p className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-paper/70 animate-in fade-in duration-700">{h.eyebrow}</p>
         <h1 id="hero-title" className="mt-4 max-w-3xl text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-7xl animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          Could high cholesterol <em className="font-normal italic text-marigold">run in your family?</em>
+          {h.titleStart} <em className="font-normal italic text-marigold">{h.titleEnd}</em>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-paper/85 sm:text-xl animate-in fade-in duration-1000">{h.lead}</p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -57,7 +59,7 @@ export function Hero() {
             {h.secondaryCta}
           </a>
         </div>
-        <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-4 border-t border-paper/20 pt-6">
+        <dl className="mt-14 grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-3 border-t border-paper/20 pt-6">
           {overview.map(({ label, value }) => (
             <div key={label}>
               <dt className="text-xs uppercase tracking-[0.12em] text-paper/65">{label}</dt>
@@ -65,7 +67,7 @@ export function Hero() {
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-sm text-paper/65">All figures proposed and subject to UMBI management approval.</p>
+        <p className="mt-3 text-sm text-paper/65">{h.terms}</p>
       </div>
     </section>
   );

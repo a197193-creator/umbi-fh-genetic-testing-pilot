@@ -1,3 +1,5 @@
+import { LanguageProvider } from '@/content/Language';
+import { ErrorBoundary } from '@/components/error-boundary';
 import { Header } from '@/components/site/Header';
 import { Hero } from '@/components/site/Hero';
 import { Footer } from '@/components/site/Footer';
@@ -5,7 +7,9 @@ import {
   EnquireSection,
   ExpectSection,
   FaqSection,
+  FamilySection,
   FhIntro,
+  GlossarySection,
   StatusSection,
   TestSection,
   WhoSection,
@@ -13,19 +17,25 @@ import {
 
 export default function App() {
   return (
-    <div className="min-h-[100dvh]">
-      <Header />
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <FhIntro />
-        <WhoSection />
-        <TestSection />
-        <ExpectSection />
-        <EnquireSection />
-        <FaqSection />
-        <StatusSection />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <ErrorBoundary>
+        <div className="min-h-[100dvh]">
+          <Header />
+          <main id="main" tabIndex={-1}>
+            <Hero />
+            <FhIntro />
+            <WhoSection />
+            <FamilySection />
+            <TestSection />
+            <ExpectSection />
+            <EnquireSection />
+            <FaqSection />
+            <GlossarySection />
+            <StatusSection />
+          </main>
+          <Footer />
+        </div>
+      </ErrorBoundary>
+    </LanguageProvider>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { AlertCircle, ArrowRight, Check, ChevronDown, ExternalLink, MapPin, Phone, Mail, Users, User, Baby } from 'lucide-react';
-import { site } from '@/content/site';
+import { AlertCircle, ArrowDown, Check, ChevronDown, ExternalLink, MapPin, Phone, Mail, Users, User, Baby } from 'lucide-react';
+import { useSite } from '@/content/Language';
+import { contact, proposedFee, references } from '@/content/site';
 import { ApprovalBadge, EnquiryButton, Reveal, SectionHeader } from './primitives';
 
 const wrap = 'mx-auto max-w-6xl px-5 sm:px-8';
@@ -14,26 +15,33 @@ function ReferenceLink({ reference }: { reference: { href: string; label: string
 }
 
 export function FhIntro() {
-  const f = site.fhIntro;
+  const { fhIntro: f, ui } = useSite();
   return (
     <section id="about" aria-labelledby="fh-intro" className="py-20 sm:py-28">
       <div className={wrap}>
-        <SectionHeader eyebrow="The basics" title={f.heading} />
+        <SectionHeader id="fh-intro" eyebrow={ui.sectionEyebrows[0]} title={f.heading} />
         <ol className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-6">
           {f.points.map((p, i) => (
-            <li key={p.title} className={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
+            <li key={i} className={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
               <Reveal delay={i * 70} className="border-t-2 border-ink pt-5">
-                <p className="font-display text-coral">0{i + 1}</p>
                 <h3 className="mt-1 text-2xl font-semibold text-ink">{p.title}</h3>
                 <p className="mt-3 text-muted-foreground">{p.body}</p>
-                {p.reference && <ReferenceLink reference={p.reference} />}
+                {i === 0 && (
+                  <p className="mt-3 text-muted-foreground">
+                    {f.geneLead} <i className="font-medium">LDLR</i> {f.geneTail}
+                  </p>
+                )}
               </Reveal>
             </li>
           ))}
         </ol>
-        <Reveal className="mt-10 max-w-3xl text-muted-foreground">
-          <p>{f.prevalence}</p>
-          <ReferenceLink reference={site.references.malaysia} />
+        <InheritanceIllustration />
+        <Reveal className="mt-10 rounded-2xl border border-card-border bg-card p-6 sm:p-8">
+          <aside aria-labelledby="malaysia-study-title">
+            <h3 id="malaysia-study-title" className="text-2xl font-semibold text-ink">{f.studyHeading}</h3>
+            {f.study.map((paragraph) => <p key={paragraph} className="mt-3 text-muted-foreground">{paragraph}</p>)}
+            <ReferenceLink reference={{ href: references.malaysia, label: f.studySource }} />
+          </aside>
         </Reveal>
         <Reveal className="mt-14 rounded-2xl bg-primary p-7 text-paper sm:p-10">
           <p className="font-display text-xl leading-snug sm:text-2xl">{f.alongside}</p>
@@ -43,14 +51,54 @@ export function FhIntro() {
   );
 }
 
+function InheritanceIllustration() {
+  const { inheritance } = useSite();
+  return (
+    <Reveal className="mt-14">
+      <figure aria-labelledby="inheritance-title">
+        <figcaption>
+          <h3 id="inheritance-title" className="text-3xl font-semibold text-ink">{inheritance.heading}</h3>
+          <p className="mt-2 text-sm font-semibold text-primary">{inheritance.review}</p>
+        </figcaption>
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {inheritance.patterns.map((pattern) => (
+            <div key={pattern.title} className="rounded-2xl border border-card-border bg-card p-5 sm:p-7">
+              <h4 className="text-xl font-semibold text-ink">{pattern.title}</h4>
+              <p className="mt-3 text-muted-foreground">{pattern.parents}</p>
+              <ArrowDown className="my-3 h-5 w-5 text-primary" aria-hidden />
+              <p className="text-sm font-semibold text-primary">{inheritance.chance}</p>
+              <ul className="mt-3 space-y-2">
+                {pattern.outcomes.map(({ copies, chance, label }) => (
+                  <li key={copies} className="grid grid-cols-[auto_auto_1fr] items-baseline gap-3 rounded-lg bg-secondary/60 px-3 py-2">
+                    <span className="flex items-center gap-1" aria-hidden>
+                      {[0, 1].map((copy) => (
+                        <span key={copy} className={`h-2.5 w-2.5 rounded-full border border-primary ${copy < copies ? 'bg-primary' : 'bg-card'}`} />
+                      ))}
+                    </span>
+                    <strong className="text-primary">{chance}</strong>
+                    <span>{label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-muted-foreground">{inheritance.note}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{inheritance.severeNote}</p>
+        <ReferenceLink reference={{ href: references.inheritance, label: inheritance.source }} />
+      </figure>
+    </Reveal>
+  );
+}
+
 const audienceIcons = { adults: User, children: Baby, families: Users } as const;
 
 export function WhoSection() {
-  const a = site.audiences;
+  const { audiences: a, nav, ui } = useSite();
   return (
     <section id="who" aria-labelledby="who-title" className="bg-secondary/60 py-20 sm:py-28">
       <div className={wrap}>
-        <div id="who-title"><SectionHeader index="01" eyebrow="Who should consider the test" title={a.heading} lead={a.lead} /></div>
+        <SectionHeader id="who-title" eyebrow={ui.sectionEyebrows[1]} title={a.heading} lead={a.lead} />
         <div className="mt-12 space-y-5">
           {a.groups.map((g, i) => {
             const Icon = audienceIcons[g.id as keyof typeof audienceIcons] ?? User;
@@ -62,17 +110,10 @@ export function WhoSection() {
                   </span>
                   <div>
                     <h3 className="text-2xl font-semibold text-ink sm:text-3xl">{g.title}</h3>
-                    {g.body && <p className="mt-3 max-w-3xl text-lg">{g.body}</p>}
-                    {g.criteria && (
-                      <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-lg">
-                        {g.criteria.map((criterion) => <li key={criterion}>{criterion}</li>)}
-                      </ul>
-                    )}
-                    {g.note && (
-                      <p className="mt-4 inline-flex items-start gap-2 rounded-lg border border-dashed border-coral/60 bg-coral/10 px-4 py-2.5 text-[0.95rem] font-medium text-ink">
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-coral" aria-hidden />{g.note}
-                      </p>
-                    )}
+                    <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-lg">
+                      {g.points.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                    {g.id === 'families' && <ReferenceLink reference={{ href: '#family', label: nav.family }} />}
                   </div>
                 </article>
               </Reveal>
@@ -81,13 +122,8 @@ export function WhoSection() {
         </div>
         <Reveal className="mt-8">
           <aside data-testid="note-eligibility" className="rounded-2xl border-2 border-dashed border-coral/70 bg-background p-6 sm:p-8">
-            <h3 className="flex items-center gap-2 text-xl font-semibold text-ink"><AlertCircle className="h-5 w-5 text-coral" aria-hidden />{a.criteriaNote.title}</h3>
-            <p className="mt-2 text-muted-foreground">{a.criteriaNote.body}</p>
-            <div className="mt-4 flex flex-wrap items-baseline gap-x-4">
-              <span className="text-sm">Clinical background</span>
-              <ReferenceLink reference={site.references.paediatric} />
-              <ReferenceLink reference={site.references.genetics} />
-            </div>
+            <h3 className="flex items-center gap-2 text-xl font-semibold text-ink"><AlertCircle className="h-5 w-5 text-coral" aria-hidden />{a.guidanceTitle}</h3>
+            <p className="mt-2 text-muted-foreground">{a.guidance}</p>
           </aside>
         </Reveal>
       </div>
@@ -95,77 +131,77 @@ export function WhoSection() {
   );
 }
 
-export function TestSection() {
-  const t = site.test;
+export function FamilySection() {
+  const { family, nav } = useSite();
   return (
-    <section id="test" aria-labelledby="test-title" className="py-20 sm:py-28">
+    <section id="family" aria-labelledby="family-title" className="py-20 sm:py-28">
       <div className={wrap}>
-        <div id="test-title"><SectionHeader index="02" eyebrow="What does the test include" title={t.heading} lead={t.lead} /></div>
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.3fr_1fr_1fr]">
-          {t.wesExplainers.map((w, i) => (
-            <Reveal key={w.title} delay={i * 80} className={`rounded-2xl p-7 ${i === 0 ? 'bg-ink text-paper' : 'border border-card-border bg-card'}`}>
-              <h3 className={`text-2xl font-semibold ${i === 0 ? 'text-marigold' : 'text-ink'}`}>{w.title}</h3>
-              <p className={`mt-3 ${i === 0 ? 'text-paper/85' : 'text-muted-foreground'}`}>{w.body}</p>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-20">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">The proposed testing process</h3>
-        </Reveal>
-        <ol className="mt-6 grid gap-3 md:grid-cols-5 md:gap-0" aria-label="Testing process">
-          {t.pipeline.map((p, i) => (
-            <li key={p.label} className="relative">
-              <Reveal delay={i * 110} className="flex h-full items-center gap-4 rounded-2xl border border-card-border bg-card p-5 md:mx-1.5 md:flex-col md:items-start md:gap-6 md:p-6">
-                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full font-display text-lg font-semibold ${i === t.pipeline.length - 1 ? 'bg-marigold text-ink' : 'bg-primary text-paper'}`}>{i + 1}</span>
-                <div>
-                  <p className="font-display text-lg font-semibold uppercase leading-tight tracking-wide text-ink">{p.label}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{p.caption}</p>
-                </div>
+        <SectionHeader id="family-title" eyebrow={nav.family} title={family.heading} lead={family.lead} />
+        <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {family.steps.map((step, index) => (
+            <li key={index}>
+              <Reveal delay={index * 70} className="flex h-full items-start gap-4 rounded-2xl border border-card-border bg-card p-6">
+                <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary font-display text-lg text-paper">{index + 1}</span>
+                <p>{step}</p>
               </Reveal>
-              {i < t.pipeline.length - 1 && (
-                <ArrowRight className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 rounded-full bg-background text-coral md:block" aria-hidden />
-              )}
             </li>
           ))}
         </ol>
+        <Reveal className="mt-6 rounded-2xl bg-secondary/60 p-6"><p>{family.followUp}</p></Reveal>
+        <ReferenceLink reference={{ href: references.family, label: family.source }} />
+      </div>
+    </section>
+  );
+}
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <Reveal>
-            <h3 className="text-3xl font-semibold text-ink">{t.approachHeading}</h3>
-            <ul className="mt-6 space-y-4">
-              {t.approach.map((a) => (
-                <li key={a} className="flex gap-3 text-lg"><Check className="mt-1.5 h-5 w-5 shrink-0 text-primary" aria-hidden />{a}</li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={120} className="self-start rounded-2xl border-l-4 border-coral bg-coral/10 p-7">
-            <h3 className="text-xl font-semibold text-ink">What a result can tell you</h3>
-            <p className="mt-3 text-lg">{t.yield}</p>
-            <p className="mt-3 text-lg">{t.limitation}</p>
-            <ReferenceLink reference={site.references.genetics} />
-          </Reveal>
+export function TestSection() {
+  const { test: t, ui } = useSite();
+  return (
+    <section id="test" aria-labelledby="test-title" className="bg-secondary/60 py-20 sm:py-28">
+      <div className={wrap}>
+        <SectionHeader id="test-title" eyebrow={ui.sectionEyebrows[2]} title={t.heading} lead={t.lead} />
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr_1fr]">
+          {t.explainers.map((explanation, i) => (
+            <Reveal key={i} delay={i * 80} className={`rounded-2xl p-7 ${i === 0 ? 'bg-ink text-paper' : 'border border-card-border bg-card'}`}>
+              <h3 className={`text-2xl font-semibold ${i === 0 ? 'text-marigold' : 'text-ink'}`}>{explanation.title}</h3>
+              <p className={`mt-3 ${i === 0 ? 'text-paper/85' : 'text-muted-foreground'}`}>{explanation.body}</p>
+            </Reveal>
+          ))}
         </div>
+        <ReferenceLink reference={{ href: references.wes, label: t.source }} />
+        <Reveal className="mt-12 rounded-2xl border-l-4 border-coral bg-card p-6 sm:p-8">
+          <aside aria-labelledby="result-types-title">
+            <h3 id="result-types-title" className="text-3xl font-semibold text-ink">{t.resultsHeading}</h3>
+            <dl className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {t.results.map((result) => (
+                <div key={result.title}>
+                  <dt className="text-lg font-semibold text-primary">{result.title}</dt>
+                  <dd className="mt-2 text-muted-foreground">{result.body}</dd>
+                </div>
+              ))}
+            </dl>
+            <ReferenceLink reference={{ href: references.variants, label: t.resultSource }} />
+          </aside>
+        </Reveal>
       </div>
     </section>
   );
 }
 
 export function ExpectSection() {
-  const j = site.journey;
-  const f = site.fee;
+  const { journey: j, fee: f, keyFacts, ui } = useSite();
   return (
     <section id="expect" aria-labelledby="expect-title" className="relative bg-ink py-20 text-paper sm:py-28">
       <span id="journey" className="absolute top-0" aria-hidden />
       <div className={wrap}>
-        <div id="expect-title"><SectionHeader tone="dark" index="03" eyebrow="What can I expect" title={j.heading} lead={j.lead} /></div>
+        <SectionHeader id="expect-title" tone="dark" eyebrow={ui.sectionEyebrows[3]} title={j.heading} lead={j.lead} />
         <ol className="relative mt-14 space-y-4 before:absolute before:bottom-6 before:left-[1.65rem] before:top-6 before:w-px before:bg-paper/20 sm:before:left-[2.15rem]">
           {j.steps.map((s, i) => (
-            <li key={s.number}>
+            <li key={i}>
               <Reveal delay={i * 70} className="relative flex gap-5 sm:gap-8">
-                <span className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-marigold bg-ink font-display text-xl text-marigold sm:h-[4.3rem] sm:w-[4.3rem] sm:text-2xl">{s.number}</span>
-                <div data-testid={`step-${s.number}`} className="flex-1 rounded-2xl bg-paper/[0.06] p-5 transition-colors duration-300 hover:bg-paper/[0.1] sm:p-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">Step {s.number}</p>
+                <span className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-marigold bg-ink font-display text-xl text-marigold sm:h-[4.3rem] sm:w-[4.3rem] sm:text-2xl" aria-hidden>{i + 1}</span>
+                <div data-testid={`step-${i + 1}`} className="flex-1 rounded-2xl bg-paper/[0.06] p-5 transition-colors duration-300 hover:bg-paper/[0.1] sm:p-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">{ui.step} {i + 1}</p>
                   <h3 className="mt-1 text-2xl font-semibold">{s.title}</h3>
                   <p className="mt-2 text-paper/80">{s.body}</p>
                 </div>
@@ -178,8 +214,8 @@ export function ExpectSection() {
           <Reveal className="rounded-3xl bg-paper p-7 text-ink sm:p-10">
             <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">{f.heading}</h3>
             <p id="pilot" data-testid="text-fee" className="mt-3 font-display font-semibold leading-none">
-              <span className="align-top text-2xl text-coral sm:text-3xl">{f.currency}</span>
-              <span className="text-7xl sm:text-8xl">{f.amount}</span>
+              <span className="align-top text-2xl text-coral sm:text-3xl">{proposedFee.currency}</span>
+              <span className="text-5xl min-[375px]:text-7xl sm:text-8xl">{proposedFee.amount}</span>
             </p>
             <ApprovalBadge className="mt-6" />
             <h4 className="mt-8 font-semibold">{f.inclusionsHeading}</h4>
@@ -191,7 +227,7 @@ export function ExpectSection() {
             <p className="mt-7 border-t border-border pt-5 text-[0.95rem] text-muted-foreground">{f.approvalNote}</p>
           </Reveal>
           <div className="grid gap-4">
-            {Object.values(site.keyFacts).map((k, i) => (
+            {Object.values(keyFacts).map((k, i) => (
               <Reveal key={k.label} delay={i * 90} className="rounded-2xl border border-paper/20 p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-marigold">{k.label}</p>
                 <p className="mt-2 font-display text-3xl">{k.value}</p>
@@ -206,42 +242,36 @@ export function ExpectSection() {
 }
 
 export function EnquireSection() {
-  const c = site.contact;
-  const e = site.enquire;
+  const c = contact;
+  const { enquire: e, meta, ui } = useSite();
   return (
     <section id="enquire" aria-labelledby="enquire-title" className="relative py-20 sm:py-28">
       <span id="contact" className="absolute top-0" aria-hidden />
       <div className={wrap}>
-        <div id="enquire-title"><SectionHeader index="04" eyebrow="How can I enquire" title={e.heading} lead={e.lead} /></div>
+        <SectionHeader id="enquire-title" eyebrow={ui.sectionEyebrows[4]} title={e.heading} lead={e.lead} />
         <Reveal className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
           <EnquiryButton />
           <a href={c.websiteUrl} target="_blank" rel="noopener noreferrer" data-testid="link-umbi-website" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary px-7 py-[0.9rem] text-lg font-semibold text-primary transition-colors hover:bg-primary hover:text-paper">
-            {c.websiteLabel}<ExternalLink className="h-5 w-5" aria-hidden /><span className="sr-only">(opens in a new tab)</span>
+            {e.websiteLabel}<ExternalLink className="h-5 w-5" aria-hidden /><span className="sr-only">({ui.newTab})</span>
           </a>
         </Reveal>
-        {!c.email && (
-          <p id="enquiry-pending-note" className="mt-4 max-w-2xl text-[0.95rem] text-muted-foreground">{c.emailPendingNote}</p>
-        )}
         <Reveal className="mt-12">
           <div id="contact-details" tabIndex={-1} className="relative grid overflow-hidden rounded-3xl border border-card-border bg-card md:grid-cols-3">
             <span id="enquiry-contact" className="absolute top-0" aria-hidden />
             <div className="p-7 sm:p-8">
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-ink"><MapPin className="h-5 w-5 text-coral" aria-hidden />Address</h3>
+              <h3 className="flex items-center gap-2 text-lg font-semibold text-ink"><MapPin className="h-5 w-5 text-coral" aria-hidden />{e.address}</h3>
               <address className="mt-3 not-italic" data-testid="text-address">
+                <span className="block">{meta.institute} (UMBI)</span>
                 {c.addressLines.map((l) => <span key={l} className="block">{l}</span>)}
               </address>
             </div>
             <div className="border-t border-border p-7 sm:p-8 md:border-l md:border-t-0">
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-ink"><Phone className="h-5 w-5 text-coral" aria-hidden />Telephone</h3>
+              <h3 className="flex items-center gap-2 text-lg font-semibold text-ink"><Phone className="h-5 w-5 text-coral" aria-hidden />{e.phone}</h3>
               <a href={c.phoneHref} data-testid="link-phone" className="mt-3 inline-block font-display text-2xl text-primary underline decoration-accent decoration-2 underline-offset-4 hover:decoration-coral">{c.phoneDisplay}</a>
             </div>
             <div className="border-t border-border p-7 sm:p-8 md:border-l md:border-t-0">
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-ink"><Mail className="h-5 w-5 text-coral" aria-hidden />Email</h3>
-              {c.email ? (
-                <a href={`mailto:${c.email}`} data-testid="link-email" className="mt-3 inline-block break-all text-lg text-primary underline">{c.email}</a>
-              ) : (
-                <p data-testid="text-email-pending" className="mt-3 font-mono text-[0.95rem] font-semibold text-coral">{c.emailPlaceholder}</p>
-              )}
+              <h3 className="flex items-center gap-2 text-lg font-semibold text-ink"><Mail className="h-5 w-5 text-coral" aria-hidden />{e.email}</h3>
+              <a href={`mailto:${c.email}`} data-testid="link-email" className="mt-3 inline-block break-all text-lg text-primary underline">{c.email}</a>
             </div>
           </div>
         </Reveal>
@@ -251,13 +281,14 @@ export function EnquireSection() {
 }
 
 export function FaqSection() {
-  const [open, setOpen] = useState<string | null>(site.faq.items[0].id);
+  const { faq, ui } = useSite();
+  const [open, setOpen] = useState<string | null>(faq.items[0].id);
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-secondary/60 py-20 sm:py-28">
-      <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.7fr]`}>
-        <div id="faq-title" className="lg:sticky lg:top-28 lg:self-start"><SectionHeader eyebrow="Questions" title={site.faq.heading} /></div>
+      <div className={`${wrap} grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.7fr]`}>
+        <div className="lg:sticky lg:top-28 lg:self-start"><SectionHeader id="faq-title" eyebrow={ui.sectionEyebrows[5]} title={faq.heading} /></div>
         <div className="divide-y divide-border rounded-2xl border border-card-border bg-card">
-          {site.faq.items.map((q, i) => {
+          {faq.items.map((q) => {
             const isOpen = open === q.id;
             return (
               <div key={q.id}>
@@ -271,7 +302,6 @@ export function FaqSection() {
                     data-testid={`button-faq-${q.id}`}
                     className="flex w-full items-start gap-4 px-5 py-5 text-left text-lg font-semibold text-ink transition-colors hover:bg-secondary/50 sm:px-7"
                   >
-                    <span className="font-display font-normal text-coral">{String(i + 1).padStart(2, '0')}</span>
                     <span className="flex-1">{q.question}</span>
                     <ChevronDown className={`mt-1 h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} aria-hidden />
                   </button>
@@ -283,8 +313,8 @@ export function FaqSection() {
                   className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-5 pb-6 pl-[3.6rem] sm:px-7 sm:pl-[4.1rem]" inert={!isOpen}>
-                      {q.answer.map((p) => <p key={p} className="text-muted-foreground">{p}</p>)}
+                    <div className="px-5 pb-6 sm:px-7" inert={!isOpen}>
+                      <p className="text-muted-foreground">{q.answer}</p>
                     </div>
                   </div>
                 </div>
@@ -297,10 +327,31 @@ export function FaqSection() {
   );
 }
 
-export function StatusSection() {
-  const s = site.status;
+export function GlossarySection() {
+  const { glossary, ui } = useSite();
   return (
-    <section aria-labelledby="status-title" className="py-20 sm:py-24">
+    <section id="glossary" aria-labelledby="glossary-title" className="py-20 sm:py-28">
+      <div className={wrap}>
+        <SectionHeader id="glossary-title" eyebrow={ui.sectionEyebrows[6]} title={glossary.heading} />
+        <dl className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {glossary.items.map(({ term, definition }, index) => (
+            <div key={term}>
+              <Reveal delay={index * 65} className="h-full rounded-2xl border border-card-border bg-card p-6">
+                <dt className="font-display text-xl font-semibold text-ink">{term}</dt>
+                <dd className="mt-2 text-muted-foreground">{definition}</dd>
+              </Reveal>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+export function StatusSection() {
+  const { status: s } = useSite();
+  return (
+    <section id="proposal" aria-labelledby="status-title" className="py-20 sm:py-24">
       <div className={`${wrap} grid gap-6 md:grid-cols-2`}>
         <Reveal className="rounded-2xl border-2 border-accent bg-card p-7 sm:p-9">
           <h2 id="status-title" className="text-3xl font-semibold text-ink">{s.heading}</h2>

@@ -4,7 +4,7 @@ An informational prototype for the proposed Familial Hypercholesterolaemia genet
 
 ## Edit and preview
 
-Run `npm ci` and `npm run dev` from `design/`. The page components and animations are in `design/src/`. Edit the proposed pilot information and contact details in `design/src/content/site.ts`. The enquiry section, button and footer use the main email configured there.
+Run `npm ci` and `npm run dev` from `design/`. Edit the English and Bahasa Melayu copy in `design/src/content/en.ts` and `design/src/content/ms.ts`. The two versions share the enquiry email, telephone number and proposed fee in `design/src/content/site.ts`.
 
 ## Build and publish
 
