@@ -39,8 +39,19 @@ export function Header() {
   return (
     <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled ? 'border-border bg-background/92 backdrop-blur-md' : 'border-transparent bg-background'}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Skip to content</a>
-      <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-        <a href="#top" data-testid="link-home" aria-label="UMBI proposed FH pilot, back to top"><Wordmark /></a>
+      <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 sm:px-8">
+        <a href="#top" data-testid="link-home" aria-label="UMBI Precision Diagnostic Laboratory, proposed FH pilot, back to top" className="flex items-center gap-2.5">
+          <span className="relative aspect-[4/5] h-[3.75rem] shrink-0 overflow-hidden rounded-md sm:h-[4.25rem]">
+            <img
+              src="./design-assets/umbi-pdl-logo.jpg"
+              alt="UMBI Precision Diagnostic Laboratory"
+              width="1376"
+              height="768"
+              className="absolute left-1/2 top-1/2 h-[140%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2"
+            />
+          </span>
+          <span className="text-[0.7rem] font-medium uppercase leading-tight tracking-[0.14em] text-muted-foreground">Proposed FH Pilot</span>
+        </a>
         <ul className="hidden items-center gap-1 lg:flex">
           {site.nav.map((n) => (
             <li key={n.id}>
@@ -61,7 +72,7 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           data-testid="button-menu"
-          className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-ink lg:hidden"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-ink lg:hidden"
         >
           {open ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
           Menu
